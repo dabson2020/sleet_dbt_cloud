@@ -8,7 +8,7 @@ select o.order_id,
        o.statuscd,
        o.StatusDesc,
        o.updated_at,
-       COUNT(o.order_id) AS Order_count,
+       COUNT(DISTINCT(o.order_id)) AS Order_count,
        SUM(oi.total_price) revenue
 FROM
    {{ ref('orders_stg') }} o
